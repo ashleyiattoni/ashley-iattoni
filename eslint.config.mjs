@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Original project files (read-only references) and macOS JXA scripts
+    "reference/**",
+    "scripts/media/**",
   ]),
 ]);
 

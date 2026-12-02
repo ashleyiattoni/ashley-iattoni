@@ -1,0 +1,1 @@
+ChessBlitz: a chess-learning app for kids, shown on an iPad.

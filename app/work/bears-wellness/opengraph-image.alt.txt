@@ -1,0 +1,1 @@
+Bears Wellness Assistant: a mental-wellness chat inside a CalCentral-style dashboard.

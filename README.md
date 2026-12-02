@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ashley Iattoni: Product Design Portfolio
 
-## Getting Started
+Personal portfolio for Ashley Iattoni, product designer studying Cognitive Science and Data Science at UC Berkeley.
 
-First, run the development server:
+Built with Next.js (App Router), TypeScript, Tailwind CSS, Motion, Lenis and a small custom WebGL fluid for the homepage hero. Every page is statically generated and deploys on Vercel.
+
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `app/`: routes (home, about, five case studies), metadata, social cards and icons
+- `components/`: `home/` (hero, fluid, project cards), `case/` (case-study building blocks), `site/` (nav, footer, smooth scroll)
+- `content/`: site details and project list
+- `public/`: curated images and videos used on the site
+- `scripts/media/`: scripts that produced the media in `public/` from original project files
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Original project files live in a local `reference/` folder that is intentionally **not** committed or deployed.
 
-## Learn More
+## Configuration
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `NEXT_PUBLIC_SITE_URL` (optional): set to the custom domain once there is one. On Vercel the production domain is detected automatically.
