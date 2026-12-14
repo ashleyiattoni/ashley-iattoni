@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 export type TocItem = { id: string; title: string };
 
-/** Subtle sticky table of contents that highlights the section currently in view. */
+/** Compact sticky contents rail: a thin line with a pink marker on the section in view. */
 export function StickyToc({ items }: { items: TocItem[] }) {
   const [active, setActive] = useState(items[0]?.id);
 
@@ -30,20 +30,19 @@ export function StickyToc({ items }: { items: TocItem[] }) {
 
   return (
     <nav className="sticky top-10">
-      <ol className="space-y-2.5">
-        {items.map((item, i) => {
+      <ol className="border-l border-line">
+        {items.map((item) => {
           const isActive = item.id === active;
           return (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
                 aria-current={isActive ? "location" : undefined}
-                className={`group flex items-baseline gap-3 text-[14px] transition-colors duration-300 ${
-                  isActive ? "text-fg" : "text-muted hover:text-fg"
+                className={`-ml-px block border-l py-1.5 pl-4 text-[13px] transition-colors duration-300 ${
+                  isActive ? "border-accent text-fg" : "border-transparent text-muted hover:text-fg"
                 }`}
               >
-                <span className="meta w-5 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                <span>{item.title}</span>
+                {item.title}
               </a>
             </li>
           );

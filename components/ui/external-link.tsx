@@ -7,7 +7,7 @@ export function ExternalLink({ children, className = "", ...props }: ComponentPr
     <a
       target="_blank"
       rel="noopener noreferrer"
-      className={`group inline-flex items-center gap-1 transition-colors duration-300 hover:text-muted ${className}`}
+      className={`group inline-flex items-center gap-1 transition-colors duration-300 hover:text-accent-ink ${className}`}
       {...props}
     >
       {children}

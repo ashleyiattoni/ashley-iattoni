@@ -24,20 +24,18 @@ ff -i "$BOARD" -vf "crop=326:921:1582:795" "$OUT/early-profile.png"
 echo "▸ Shipped app screens (iPad Pro 11\" simulator captures)"
 ff -i "$SHOTS/step-016-assertCondition-never.png" -vf "scale=1112:-2:flags=lanczos" -q:v 2 "$OUT/app-lesson-rook.jpg"
 ff -i "$SHOTS/step-065-assertCondition-never.png" -vf "scale=1112:-2:flags=lanczos" -q:v 2 "$OUT/app-lesson-complete.jpg"
-ff -i "$SHOTS/step-070-assertCondition-never.png" -vf "scale=1112:-2:flags=lanczos" -q:v 2 "$OUT/app-lessons-path.jpg"
 
 echo "▸ Final Figma screens (834 × 1194 pt iPad frames)"
+# The Final product carousel mostly uses public/images/chessblitz/fixed-*.png, exported by hand (1×) from Figma:
+#   file "ChessBlitz Frontend Prototypes" (0u5fYLjkMKnS29ZNlkUCs8), section "Fixed Screens (please don't edit)"
+#   2667:133, dark versions: start 2667:201, sign-in 2667:134, sign-up 2667:149, home 3020:617,
+#   lessons 3020:1391, lesson 3021:2299, puzzles 3020:722, classroom-join 3021:1899, classroom 3020:1698,
+#   match 3102:402, ranking 3020:1136 (bear avatars), profile 2668:725.
+# They aren't in reference/, so this script doesn't rebuild them. The copies below are still used on the page.
 cp_screen() { cp "$DR/$1" "$OUT/$2"; }
-cp_screen "Home page (ashley → nuri).png" figma-home.png
-cp_screen "Puzzles.png" figma-puzzles.png
-cp_screen "classroom.png" figma-classroom.png
-cp_screen "classroom join.png" figma-classroom-join.png
-cp_screen "Ranking enhanced to classroom.png" figma-classroom-leaderboard.png
-cp_screen "Match vs. Peter.png" figma-match.png
 cp_screen "Profile.png" figma-profile.png
 cp_screen "Shop.png" figma-shop.png
 cp_screen "Themes.png" figma-themes.png
-cp_screen "sign up.png" figma-sign-up.png
 cp_screen "StyleGuide.png" style-guide.png
 
 echo "▸ Research board excerpts"

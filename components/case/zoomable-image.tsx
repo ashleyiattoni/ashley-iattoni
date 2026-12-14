@@ -11,13 +11,25 @@ type Props = {
   alt: string;
   sizes: string;
   quality?: 75 | 85;
+  /** Override the trigger/image sizing, e.g. to fit inside a fixed-height carousel slide. */
+  buttonClassName?: string;
+  imageClassName?: string;
 };
 
 /**
  * Image that opens full-screen in a native <dialog> when clicked.
  * <dialog> gives focus trapping, Esc-to-close and an inert background for free.
  */
-export function ZoomableImage({ src, width, height, alt, sizes, quality = 85 }: Props) {
+export function ZoomableImage({
+  src,
+  width,
+  height,
+  alt,
+  sizes,
+  quality = 85,
+  buttonClassName = "",
+  imageClassName = "h-auto w-full",
+}: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const close = () => dialog.current?.close();
 
@@ -26,10 +38,10 @@ export function ZoomableImage({ src, width, height, alt, sizes, quality = 85 }: 
       <button
         type="button"
         onClick={() => dialog.current?.showModal()}
-        className="group relative block w-full cursor-zoom-in"
+        className={`group relative block w-full cursor-zoom-in ${buttonClassName}`}
         aria-label={`Enlarge image: ${alt}`}
       >
-        <Image src={src} width={width} height={height} alt={alt} sizes={sizes} quality={quality} className="h-auto w-full" />
+        <Image src={src} width={width} height={height} alt={alt} sizes={sizes} quality={quality} className={imageClassName} />
         <span
           aria-hidden
           className="absolute right-3 bottom-3 grid size-9 place-items-center rounded-full bg-fg/80 text-bg opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
@@ -40,7 +52,6 @@ export function ZoomableImage({ src, width, height, alt, sizes, quality = 85 }: 
 
       <dialog
         ref={dialog}
-        data-lenis-prevent
         aria-label={alt}
         className="m-0 h-dvh max-h-none w-dvw max-w-none cursor-zoom-out bg-transparent p-0 backdrop:bg-fg/95"
       >

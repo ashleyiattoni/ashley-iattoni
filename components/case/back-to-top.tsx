@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowUp } from "lucide-react";
-import { useLenis } from "lenis/react";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 
@@ -10,7 +9,6 @@ const NEAR_BOTTOM = 600;
 
 /** Round "back to top" button that appears once the reader reaches the end of a case study. */
 export function BackToTop() {
-  const lenis = useLenis();
   const reducedMotion = useReducedMotion();
   const [visible, setVisible] = useState(false);
 
@@ -36,12 +34,8 @@ export function BackToTop() {
 
   const toTop = () => {
     const main = document.getElementById("main");
-    if (lenis && !reducedMotion) {
-      lenis.scrollTo(0, { duration: 1.2, onComplete: () => main?.focus({ preventScroll: true }) });
-    } else {
-      window.scrollTo({ top: 0, behavior: "auto" });
-      main?.focus({ preventScroll: true });
-    }
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    main?.focus({ preventScroll: true });
   };
 
   return (

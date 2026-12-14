@@ -7,59 +7,6 @@ import { Container } from "@/components/site/container";
 import { ZoomableImage } from "./zoomable-image";
 import { Reveal } from "@/components/ui/reveal";
 
-/** Numbered grid of short items (research areas, opportunities, concepts…). */
-export function ItemGrid({
-  items,
-  columns = 2,
-}: {
-  items: { title: string; body: ReactNode }[];
-  columns?: 2 | 3 | 4;
-}) {
-  const cols = {
-    2: "md:grid-cols-2",
-    3: "md:grid-cols-3",
-    4: "md:grid-cols-2 xl:grid-cols-4",
-  }[columns];
-  return (
-    <ol className={`grid gap-x-8 gap-y-10 ${cols}`}>
-      {items.map((item, i) => (
-        <li key={item.title} className="border-t border-line pt-4">
-          <span className="meta tabular-nums">
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <h3 className="mt-3 text-[19px] font-medium leading-snug tracking-[-0.015em]">
-            {item.title}
-          </h3>
-          <p className="mt-2 text-[15px] leading-[1.6] text-fg/75">
-            {item.body}
-          </p>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-/** Highlighted single insight. */
-export function Insight({
-  label = "Key insight",
-  children,
-  source,
-}: {
-  label?: string;
-  children: ReactNode;
-  source?: string;
-}) {
-  return (
-    <aside className="border-l border-fg pl-6 md:pl-8">
-      <p className="meta">{label}</p>
-      <p className="mt-3 max-w-[34ch] text-[clamp(22px,2.4vw,32px)] font-medium leading-[1.2] tracking-[-0.025em]">
-        {children}
-      </p>
-      {source && <p className="mt-3 text-[13px] text-muted">{source}</p>}
-    </aside>
-  );
-}
-
 /** Simple editorial table. */
 export function DataTable({
   head,
@@ -77,7 +24,7 @@ export function DataTable({
     >
       <table className="w-full min-w-[640px] border-collapse text-left text-[15px] leading-[1.55]">
         <thead>
-          <tr className="border-b border-fg">
+          <tr className="border-b border-fg/30">
             {head.map((h) => (
               <th key={h} scope="col" className="meta pb-3 pr-6 font-normal">
                 {h}
@@ -93,7 +40,7 @@ export function DataTable({
                   <th
                     key={j}
                     scope="row"
-                    className="py-4 pr-6 font-medium"
+                    className="py-4 pr-6 font-normal"
                     style={{ width: rowHeaderWidth }}
                   >
                     {cell}
@@ -115,18 +62,21 @@ export function DataTable({
 /** Colour swatches sampled from a project's own UI. */
 export function Swatches({
   colors,
+  compact = false,
 }: {
   colors: { name: string; hex: string; note?: string }[];
+  /** Two columns at every size, for narrow side columns. */
+  compact?: boolean;
 }) {
   return (
-    <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">
+    <ul className={`grid grid-cols-2 gap-4 ${compact ? "" : "md:grid-cols-4"}`}>
       {colors.map((c) => (
         <li key={c.hex}>
           <div
-            className="aspect-[4/3] border border-line"
+            className="aspect-[4/3] rounded-[10px] border border-line"
             style={{ background: c.hex }}
           />
-          <p className="mt-3 text-[15px] font-medium">{c.name}</p>
+          <p className="mt-3 text-[15px]">{c.name}</p>
           <p className="meta mt-1">{c.hex}</p>
           {c.note && <p className="mt-1 text-[13px] text-muted">{c.note}</p>}
         </li>
@@ -223,27 +173,35 @@ export function ScreenGallery({
   );
 }
 
-/** Full-width link to the next case study. */
+/** Link to the next case study: a compact row with the cover sliding in on hover. */
 export function NextProject({ project }: { project: Project }) {
   return (
-    <Container className="mt-32 md:mt-48">
+    <Container className="mt-28 md:mt-36">
       <Reveal>
-        <Link
-          href={`/work/${project.slug}`}
-          className="group block border-t border-fg pt-6"
-        >
-          <p className="meta">Next project · {project.index}</p>
-          <div className="mt-4 flex items-end justify-between gap-6">
-            <p className="text-[clamp(40px,7vw,112px)] font-medium leading-[0.95] tracking-[-0.045em] transition-colors duration-300 group-hover:text-muted">
-              {project.title}
-            </p>
-            <ArrowUpRight
-              aria-hidden
-              strokeWidth={1}
-              className="mb-2 size-[clamp(32px,5vw,72px)] shrink-0 transition-transform duration-500 ease-out-quint group-hover:-translate-y-1.5 group-hover:translate-x-1.5"
+        <Link href={`/work/${project.slug}`} className="group grid items-center gap-6 border-t border-line pt-6 md:grid-cols-12">
+          <div className="md:col-span-8">
+            <p className="meta">Next project</p>
+            <div className="mt-2 flex items-center gap-4">
+              <p className="font-serif text-[clamp(36px,5.5vw,80px)] leading-[0.95] tracking-[-0.03em] transition-colors duration-300 group-hover:text-accent-ink">
+                {project.title}
+              </p>
+              <ArrowUpRight
+                aria-hidden
+                strokeWidth={1}
+                className="size-[clamp(28px,4vw,56px)] shrink-0 transition-transform duration-500 ease-out-quint group-hover:-translate-y-1.5 group-hover:translate-x-1.5"
+              />
+            </div>
+            <p className="mt-2 text-[16px] text-muted">{project.subtitle}</p>
+          </div>
+          <div className="relative hidden aspect-video overflow-hidden rounded-media md:col-span-4 md:block">
+            <Image
+              src={project.cover.src}
+              alt=""
+              fill
+              sizes="30vw"
+              className="object-cover transition-transform duration-700 ease-out-quint group-hover:scale-[1.04]"
             />
           </div>
-          <p className="mt-3 text-[17px] text-muted">{project.subtitle}</p>
         </Link>
       </Reveal>
     </Container>

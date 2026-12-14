@@ -1,16 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Nav } from "@/components/site/nav";
 import { Footer } from "@/components/site/footer";
 import { MotionProvider } from "@/components/site/motion-provider";
-import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-// Serif for the name in the nav: its slab-serifed capital I can't be mistaken for an l.
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], axes: ["SOFT", "opsz"] });
+const alteraSans = localFont({
+  variable: "--font-altera-sans",
+  display: "swap",
+  src: [
+    { path: "./fonts/PPAlteraSans-Thin.woff2", weight: "200", style: "normal" },
+    { path: "./fonts/PPAlteraSans-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/PPAlteraSans-Extrabold.woff2", weight: "800", style: "normal" },
+  ],
+});
+const alteraSerif = localFont({
+  variable: "--font-altera-serif",
+  display: "swap",
+  src: [
+    { path: "./fonts/PPAlteraSerif-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/PPAlteraSerif-Extrabold.woff2", weight: "800", style: "normal" },
+  ],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -27,7 +39,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} antialiased`}>
+    <html lang="en" className={`${alteraSans.variable} ${alteraSerif.variable} antialiased`}>
       <body className="flex min-h-svh flex-col bg-bg text-fg">
         <a
           href="#main"
@@ -36,13 +48,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <MotionProvider>
-          <SmoothScroll>
-            <Nav />
-            <main id="main" tabIndex={-1} className="flex-1 outline-none">
-              {children}
-            </main>
-            <Footer />
-          </SmoothScroll>
+          <Nav />
+          <main id="main" tabIndex={-1} className="flex-1 outline-none">
+            {children}
+          </main>
+          <Footer />
         </MotionProvider>
       </body>
     </html>

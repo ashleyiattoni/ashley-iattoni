@@ -4,7 +4,6 @@ import { Container } from "@/components/site/container";
 export type MetaItem = { label: string; value: ReactNode };
 
 type Props = {
-  index: string;
   title: string;
   subtitle: string;
   intro: ReactNode;
@@ -13,30 +12,36 @@ type Props = {
   media?: ReactNode;
 };
 
-export function CaseHero({ index, title, subtitle, intro, meta, media }: Props) {
+/**
+ * Title and subtitle on the left; the intro and project facts share a column on the right, aligned
+ * to the top of the title so the header reads as one compact block.
+ */
+export function CaseHero({ title, subtitle, intro, meta, media }: Props) {
   return (
     <header>
-      <Container className="pb-14 pt-[10svh] md:pb-20 md:pt-[14svh]">
-        <p className="meta">{index} · Case study</p>
-        <h1 className="mt-6 text-[clamp(48px,9vw,144px)] font-medium leading-[0.9] tracking-[-0.05em]">{title}</h1>
-        <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-12">
-          <p className="text-[clamp(22px,2.2vw,30px)] leading-[1.2] tracking-[-0.02em] md:col-span-5">{subtitle}</p>
-          <div className="max-w-[56ch] text-[18px] leading-[1.6] text-muted md:col-span-6 md:col-start-7">{intro}</div>
+      <Container className="pb-12 pt-[8svh] md:pb-16 md:pt-[11svh]">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-7">
+            <h1 className="font-serif text-[clamp(48px,8vw,128px)] leading-[0.92] tracking-[-0.035em]">{title}</h1>
+            <p className="mt-6 max-w-[24ch] text-[clamp(22px,2.2vw,30px)] leading-[1.2] tracking-[-0.015em] text-fg/80">
+              {subtitle}
+            </p>
+          </div>
+          <div className="lg:col-span-5 lg:pt-3">
+            <div className="max-w-[52ch] text-[17px] leading-[1.6] text-fg/75">{intro}</div>
+            <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-5">
+              {meta.map((m) => (
+                <div key={m.label}>
+                  <dt className="meta">{m.label}</dt>
+                  <dd className="mt-0.5 text-[14px] leading-snug">{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </Container>
 
       {media && <Container>{media}</Container>}
-
-      <Container>
-        <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-line pt-6 md:mt-14 md:grid-cols-3 lg:grid-cols-6">
-          {meta.map((m) => (
-            <div key={m.label}>
-              <dt className="meta">{m.label}</dt>
-              <dd className="mt-2 text-[15px] leading-snug">{m.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </Container>
     </header>
   );
 }

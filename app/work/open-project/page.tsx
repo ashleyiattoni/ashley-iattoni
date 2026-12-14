@@ -25,7 +25,6 @@ const toc = [
   { id: "spring-2026", title: "Spring 2026" },
   { id: "outcome", title: "Outcome" },
 ];
-const n = (id: string) => String(toc.findIndex((t) => t.id === id) + 1).padStart(2, "0");
 
 /** A labeled block inside a semester chapter (Logo, Characters, Flyers…). */
 function Part({ label, title, children }: { label: string; title: string; children: ReactNode }) {
@@ -46,7 +45,6 @@ export default function OpenProjectCaseStudy() {
   return (
     <>
       <CaseHero
-        index="05"
         title="Open Project Branding (2026)"
         subtitle="The look and feel of a Berkeley student tech club."
         intro={
@@ -76,7 +74,7 @@ export default function OpenProjectCaseStudy() {
       />
 
       <CaseLayout toc={toc}>
-        <Section id="overview" index={n("overview")} title="Overview">
+        <Section id="overview" title="Overview">
           <div className="space-y-10">
             <Statement label="Challenge">
               A student club shows up in dozens of small places: flyers, posts, stickers, shirts. Different people make them,
@@ -90,7 +88,7 @@ export default function OpenProjectCaseStudy() {
           </div>
         </Section>
 
-        <Section id="role" index={n("role")} title="My role">
+        <Section id="role" title="My role">
           <Prose>
             <p>
               As <strong>VP of Design</strong>, I own Open Project’s visual identity and am responsible for all branding and
@@ -103,7 +101,7 @@ export default function OpenProjectCaseStudy() {
         </Section>
 
         {/* ───────────────────────────── Fall 2026 ───────────────────────────── */}
-        <Section id="fall-2026" index={n("fall-2026")} title="Fall 2026">
+        <Section id="fall-2026" title="Fall 2026">
           <div className="space-y-20">
             <Lead>
               For Fall 2026 I decided to build on the identity instead of starting over. I added a pixel-art wordmark, a new
@@ -240,7 +238,7 @@ export default function OpenProjectCaseStudy() {
         </Section>
 
         {/* ──────────────────────────── Spring 2026 ──────────────────────────── */}
-        <Section id="spring-2026" index={n("spring-2026")} title="Spring 2026">
+        <Section id="spring-2026" title="Spring 2026">
           <div className="space-y-20">
             <Lead>
               Spring 2026 set the foundation: a refreshed mark on dark navy, a family of friendly shape characters and soft,
@@ -350,7 +348,7 @@ export default function OpenProjectCaseStudy() {
           </div>
         </Section>
 
-        <Section id="outcome" index={n("outcome")} title="Outcome">
+        <Section id="outcome" title="Outcome">
           <div className="grid items-end gap-10 md:grid-cols-9 md:gap-8">
             <div className="md:col-span-4">
               <p className="text-[clamp(64px,9vw,128px)] font-medium leading-none tracking-[-0.05em]">+25%</p>

@@ -171,7 +171,10 @@ function makeProgram(gl: WebGL2RenderingContext, vert: WebGLShader, fragSource: 
   return { program, uniforms };
 }
 
-function startFluid(canvas: HTMLCanvasElement, area: HTMLElement) {
+/** Eased pointer position in CSS pixels relative to the canvas, or null when the pointer has left. */
+export type PointerListener = (p: { x: number; y: number } | null) => void;
+
+function startFluid(canvas: HTMLCanvasElement, area: HTMLElement, onPointer?: PointerListener) {
   const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
   if (!gl) return null;
   gl.getExtension("EXT_color_buffer_float");
@@ -388,6 +391,7 @@ function startFluid(canvas: HTMLCanvasElement, area: HTMLElement) {
   const onLeave = () => {
     target = null;
     pos = null;
+    onPointer?.(null);
   };
   const followPointer = () => {
     if (!target || !pos) return;
@@ -396,13 +400,17 @@ function startFluid(canvas: HTMLCanvasElement, area: HTMLElement) {
     const dx = (target.x - pos.x) * CONFIG.pointerEase;
     const dy = (target.y - pos.y) * CONFIG.pointerEase;
     const dist = Math.hypot(dx * w, dy * h); // pixels travelled this frame
-    if (dist < 0.4) return;
+    if (dist < 0.4) {
+      onPointer?.({ x: pos.x * w, y: (1 - pos.y) * h });
+      return;
+    }
     const steps = Math.min(8, Math.ceil(dist / 14));
     const amount = Math.min(CONFIG.maxDye, 0.012 + dist * 0.0028) / steps;
     for (let i = 1; i <= steps; i++) {
       queue.push([pos.x + (dx * i) / steps, pos.y + (dy * i) / steps, (dx / steps) * CONFIG.splatForce * 3, (dy / steps) * CONFIG.splatForce * 3, amount]);
     }
     pos = { x: pos.x + dx, y: pos.y + dy };
+    onPointer?.({ x: pos.x * w, y: (1 - pos.y) * h });
   };
   area.addEventListener("pointermove", onMove);
   area.addEventListener("pointerleave", onLeave);
@@ -462,17 +470,24 @@ function startFluid(canvas: HTMLCanvasElement, area: HTMLElement) {
   };
 }
 
-/** Absolutely-positioned canvas; place inside a `relative` hero. Listens to pointer moves on its parent. */
-export function FluidHero() {
+/**
+ * Absolutely-positioned canvas; place inside a `relative` hero. Listens to pointer moves on its parent.
+ * `onPointer` receives the same eased position the fluid follows, so other layers can track the blob.
+ */
+export function FluidHero({ onPointer }: { onPointer?: PointerListener }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const reducedMotion = useReducedMotion();
+  const listener = useRef(onPointer);
+  useEffect(() => {
+    listener.current = onPointer;
+  }, [onPointer]);
 
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas || reducedMotion || !canvas.parentElement) return;
     let cleanup: (() => void) | null = null;
     try {
-      cleanup = startFluid(canvas, canvas.parentElement);
+      cleanup = startFluid(canvas, canvas.parentElement, (p) => listener.current?.(p));
     } catch {
       // WebGL unsupported or a driver quirk: leave the hero as plain off-white.
       cleanup = null;

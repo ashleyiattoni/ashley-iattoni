@@ -6,7 +6,8 @@ import { Lead, Prose, Section, Subhead } from "@/components/case/section";
 import { Statement } from "@/components/case/statement";
 import { Caption, Figure } from "@/components/case/figure";
 import { LoopVideo } from "@/components/case/loop-video";
-import { DataTable, Insight, ItemGrid, NextProject, ScreenGallery } from "@/components/case/blocks";
+import { DataTable, NextProject, ScreenGallery } from "@/components/case/blocks";
+import { Insight, ItemGrid } from "@/components/case/legacy";
 import { getProject } from "@/content/projects";
 
 export const metadata: Metadata = pageMetadata("Bears Wellness Assistant", "Case study: a research-driven mental-wellness assistant concept for UC Berkeley students, prototyped inside a CalCentral-style portal.");
@@ -23,7 +24,6 @@ const toc = [
   { id: "product", title: "Final product" },
   { id: "outcome", title: "Outcome" },
 ];
-const n = (id: string) => String(toc.findIndex((t) => t.id === id) + 1).padStart(2, "0");
 
 const pancakes = [
   {
@@ -53,7 +53,6 @@ export default function BearsWellnessCaseStudy() {
   return (
     <>
       <CaseHero
-        index="02"
         title="Bears Wellness Assistant"
         subtitle="Making support more accessible."
         intro={
@@ -83,7 +82,7 @@ export default function BearsWellnessCaseStudy() {
       />
 
       <CaseLayout toc={toc}>
-        <Section id="overview" index={n("overview")} title="Overview">
+        <Section id="overview" title="Overview">
           <div className="space-y-10">
             <Statement label="Problem">
               Berkeley students deal with a lot of academic, social and personal pressure, but getting mental-health support
@@ -97,7 +96,7 @@ export default function BearsWellnessCaseStudy() {
           </div>
         </Section>
 
-        <Section id="role" index={n("role")} title="My role">
+        <Section id="role" title="My role">
           <div className="grid gap-12 md:grid-cols-9 md:gap-8">
             <Prose className="md:col-span-5">
               <p>
@@ -129,7 +128,7 @@ export default function BearsWellnessCaseStudy() {
           </div>
         </Section>
 
-        <Section id="research" index={n("research")} title="Research">
+        <Section id="research" title="Research">
           <div className="space-y-20">
             <div className="space-y-8">
               <Subhead>STEEP+ analysis</Subhead>
@@ -216,7 +215,7 @@ export default function BearsWellnessCaseStudy() {
           </div>
         </Section>
 
-        <Section id="synthesis" index={n("synthesis")} title="Synthesis">
+        <Section id="synthesis" title="Synthesis">
           <div className="space-y-20">
             <div className="space-y-8">
               <Subhead>Affinity mapping</Subhead>
@@ -273,7 +272,7 @@ export default function BearsWellnessCaseStudy() {
           </div>
         </Section>
 
-        <Section id="concept" index={n("concept")} title="Concept">
+        <Section id="concept" title="Concept">
           <div className="space-y-12">
             <Lead>Meet students where they already are: CalCentral.</Lead>
             <Prose>
@@ -306,7 +305,7 @@ export default function BearsWellnessCaseStudy() {
           </div>
         </Section>
 
-        <Section id="prototyping" index={n("prototyping")} title="Prototyping">
+        <Section id="prototyping" title="Prototyping">
           <div className="space-y-12">
             <Prose>
               <p>
@@ -335,7 +334,7 @@ export default function BearsWellnessCaseStudy() {
           </div>
         </Section>
 
-        <Section id="product" index={n("product")} title="Final product">
+        <Section id="product" title="Final product">
           <div className="space-y-14">
             <Prose>
               <p>
@@ -380,7 +379,7 @@ export default function BearsWellnessCaseStudy() {
           </div>
         </Section>
 
-        <Section id="outcome" index={n("outcome")} title="Outcome">
+        <Section id="outcome" title="Outcome">
           <div className="space-y-14">
             <Prose>
               <p>

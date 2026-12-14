@@ -7,7 +7,8 @@ import { Statement } from "@/components/case/statement";
 import { Caption, Figure } from "@/components/case/figure";
 import { LoopVideo } from "@/components/case/loop-video";
 import { ScreenPair } from "@/components/case/screen-pair";
-import { Insight, ItemGrid, NextProject, ScreenGallery, SpecList, Swatches } from "@/components/case/blocks";
+import { NextProject, ScreenGallery, SpecList, Swatches } from "@/components/case/blocks";
+import { Insight, ItemGrid } from "@/components/case/legacy";
 import { getProject } from "@/content/projects";
 
 export const metadata: Metadata = pageMetadata("SyncStone", "Case study: a concept for a handheld stone that guides breathing through vibration, light and sound, plus a mobile companion app designed in Figma.");
@@ -25,13 +26,11 @@ const toc = [
   { id: "ad", title: "Video ad" },
   { id: "outcome", title: "Outcome" },
 ];
-const n = (id: string) => String(toc.findIndex((t) => t.id === id) + 1).padStart(2, "0");
 
 export default function SyncStoneCaseStudy() {
   return (
     <>
       <CaseHero
-        index="03"
         title="SyncStone"
         subtitle="Mindfulness beyond the screen."
         intro={
@@ -61,7 +60,7 @@ export default function SyncStoneCaseStudy() {
       />
 
       <CaseLayout toc={toc}>
-        <Section id="overview" index={n("overview")} title="Overview">
+        <Section id="overview" title="Overview">
           <div className="space-y-10">
             <Statement label="Problem">
               Mindfulness is hard to make time for when you’re juggling school, work, a social life and your own health.
@@ -77,7 +76,7 @@ export default function SyncStoneCaseStudy() {
           </div>
         </Section>
 
-        <Section id="role" index={n("role")} title="My role">
+        <Section id="role" title="My role">
           <Prose>
             <p>
               I was a <strong>product designer</strong> on a four-person team. I sketched two of the concepts that shaped
@@ -88,7 +87,7 @@ export default function SyncStoneCaseStudy() {
           </Prose>
         </Section>
 
-        <Section id="research" index={n("research")} title="Research">
+        <Section id="research" title="Research">
           <div className="space-y-14">
             <Lead>
               We started from a simple observation: most mindfulness tools ask for your eyes, at the exact moment you’re
@@ -118,7 +117,7 @@ export default function SyncStoneCaseStudy() {
           </div>
         </Section>
 
-        <Section id="ideation" index={n("ideation")} title="Ideation">
+        <Section id="ideation" title="Ideation">
           <div className="space-y-14">
             <Prose>
               <p>
@@ -148,7 +147,7 @@ export default function SyncStoneCaseStudy() {
           </div>
         </Section>
 
-        <Section id="concept" index={n("concept")} title="Final concept">
+        <Section id="concept" title="Final concept">
           <div className="space-y-14">
             <Prose>
               <p>
@@ -216,7 +215,7 @@ export default function SyncStoneCaseStudy() {
           </div>
         </Section>
 
-        <Section id="app" index={n("app")} title="Companion app">
+        <Section id="app" title="Companion app">
           <div className="space-y-16">
             <Prose>
               <p>
@@ -284,7 +283,7 @@ export default function SyncStoneCaseStudy() {
           </div>
         </Section>
 
-        <Section id="ad" index={n("ad")} title="Video ad">
+        <Section id="ad" title="Video ad">
           <div className="space-y-6">
             <Prose>
               <p>
@@ -309,7 +308,7 @@ export default function SyncStoneCaseStudy() {
           </div>
         </Section>
 
-        <Section id="outcome" index={n("outcome")} title="Outcome">
+        <Section id="outcome" title="Outcome">
           <div className="space-y-14">
             <Prose>
               <p>

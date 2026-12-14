@@ -28,8 +28,8 @@ export function ScreenPair({
   return (
     <article className="grid gap-8 md:grid-cols-9 md:gap-8">
       <div className="md:col-span-3">
-        <h3 className="text-[20px] font-medium tracking-[-0.015em]">{title}</h3>
-        <div className="mt-4 space-y-4 text-[16px] leading-[1.6] text-fg/80 [&_strong]:font-medium [&_strong]:text-fg">
+        <h3 className="font-serif text-[22px] tracking-[-0.01em]">{title}</h3>
+        <div className="mt-4 space-y-4 text-[16px] leading-[1.6] text-fg/80 [&_strong]:font-extrabold [&_strong]:text-fg">
           {children}
         </div>
       </div>

@@ -2,26 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Project } from "@/content/projects";
 import { useCanHover } from "@/lib/use-can-hover";
 import { usePreview } from "./preview-provider";
+import { CursorPill } from "./cursor-pill";
 
 /** Matches the CSS opacity transition; playback resets once the fade-out has finished. */
 const FADE_MS = 450;
-
-function Arrow({ className = "" }: { className?: string }) {
-  return (
-    <ArrowUpRight
-      aria-hidden
-      size={22}
-      strokeWidth={1.25}
-      className={`mt-1 shrink-0 transition-transform duration-500 ease-out-quint group-data-[active=true]:-translate-y-1 group-data-[active=true]:translate-x-1 ${className}`}
-    />
-  );
-}
 
 type Props = {
   project: Project;
@@ -30,7 +19,7 @@ type Props = {
 };
 
 export function ProjectCard({ project, eager = false }: Props) {
-  const { slug, index, title, subtitle, disciplines, cover, preview, layout } = project;
+  const { slug, title, subtitle, disciplines, cover, preview, layout } = project;
   const wide = layout === "wide";
 
   const canHover = useCanHover();
@@ -86,7 +75,7 @@ export function ProjectCard({ project, eager = false }: Props) {
   return (
     <Link
       href={`/work/${slug}`}
-      className="group block outline-none"
+      className="group relative isolate block aspect-[4/3] overflow-hidden rounded-media bg-line outline-none outline-offset-[6px] focus-visible:outline-2 focus-visible:outline-accent-ink sm:aspect-video"
       data-active={active}
       onPointerEnter={(e) => e.pointerType === "mouse" && start()}
       onPointerLeave={(e) => e.pointerType === "mouse" && stop()}
@@ -95,63 +84,76 @@ export function ProjectCard({ project, eager = false }: Props) {
     >
       {/* Media: fixed aspect ratio → no layout shift. */}
       <div
-        className={`relative isolate overflow-hidden rounded-media bg-line outline-offset-[6px] group-focus-visible:outline group-focus-visible:outline-1 group-focus-visible:outline-fg ${
-          wide ? "aspect-video md:aspect-[21/9]" : "aspect-video"
+        className={`absolute inset-0 transition-transform duration-700 ease-out-quint ${
+          active && previewsEnabled ? "scale-[1.03]" : "scale-100"
         }`}
       >
-        <div
-          className={`absolute inset-0 transition-transform duration-700 ease-out-quint ${
-            active && previewsEnabled ? "scale-[1.02]" : "scale-100"
-          }`}
-        >
-          <Image
-            src={cover.src}
-            alt={cover.alt}
-            fill
-            quality={85}
-            loading={eager ? "eager" : "lazy"}
-            sizes={wide ? "(min-width: 1440px) 1312px, 100vw" : "(min-width: 1440px) 640px, (min-width: 768px) 50vw, 100vw"}
-            className="object-cover"
+        <Image
+          src={cover.src}
+          alt={cover.alt}
+          fill
+          quality={85}
+          loading={eager ? "eager" : "lazy"}
+          sizes={wide ? "(min-width: 1440px) 1312px, 100vw" : "(min-width: 1440px) 660px, (min-width: 768px) 50vw, 100vw"}
+          className="object-cover"
+        />
+        {previewsEnabled && !failed && (
+          <video
+            ref={videoRef}
+            aria-hidden
+            tabIndex={-1}
+            muted
+            loop
+            playsInline
+            preload="none"
+            disablePictureInPicture
+            onPlaying={() => intentRef.current && setShowVideo(true)}
+            onError={() => setFailed(true)}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[450ms] ease-out ${
+              showVideo ? "opacity-100" : "opacity-0"
+            }`}
           />
-          {previewsEnabled && !failed && (
-            <video
-              ref={videoRef}
-              aria-hidden
-              tabIndex={-1}
-              muted
-              loop
-              playsInline
-              preload="none"
-              disablePictureInPicture
-              onPlaying={() => intentRef.current && setShowVideo(true)}
-              onError={() => setFailed(true)}
-              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[450ms] ease-out ${
-                showVideo ? "opacity-100" : "opacity-0"
-              }`}
-            />
-          )}
-        </div>
+        )}
       </div>
 
-      {/* Meta: stays put while the media animates.
-          Half cards stack title → subtitle → disciplines. On desktop the wide card splits
-          into the same two columns as the grid above, so its description aligns with column two. */}
-      <div className={`mt-5 ${wide ? "md:grid md:grid-cols-2 md:gap-x-8" : ""}`}>
-        <div className="flex items-start gap-4">
-          <span className="meta w-6 shrink-0 pt-[0.6em] tabular-nums">{index}</span>
-          <h3 className="min-w-0 flex-1 text-[clamp(22px,2vw,28px)] font-medium leading-tight tracking-[-0.025em]">
-            {title}
-          </h3>
-          <Arrow className={wide ? "md:hidden" : ""} />
-        </div>
-        <div className={`flex items-start gap-4 pl-10 ${wide ? "md:pl-0" : ""}`}>
-          <div className="min-w-0 flex-1">
-            <p className={`mt-2 text-[17px] leading-snug text-muted ${wide ? "md:mt-1" : ""}`}>{subtitle}</p>
-            <p className="mt-1 text-[13px] text-muted">{disciplines.join(" / ")}</p>
-          </div>
-          {wide && <Arrow className="hidden md:block" />}
-        </div>
-      </div>
+      <CardText title={title} subtitle={subtitle} disciplines={disciplines} lifted={active} />
+      <CursorPill />
     </Link>
+  );
+}
+
+/** Title block that sits on the media, over a soft scrim so it reads on any cover. */
+export function CardText({
+  title,
+  subtitle,
+  disciplines,
+  lifted,
+  strong = false,
+}: {
+  title: string;
+  subtitle: string;
+  disciplines: string[];
+  lifted: boolean;
+  /** Heavier scrim for busy artwork. */
+  strong?: boolean;
+}) {
+  return (
+    <>
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent ${
+          strong ? "h-[75%] from-black/90 via-black/60" : "h-[60%] from-black/65 via-black/25"
+        }`}
+      />
+      <div
+        className={`absolute inset-x-0 bottom-0 z-10 p-5 text-white transition-transform duration-500 ease-out-quint [text-shadow:0_1px_14px_rgba(0,0,0,0.45)] md:p-7 ${
+          lifted ? "-translate-y-1" : "translate-y-0"
+        }`}
+      >
+        <h3 className="font-serif text-[clamp(24px,2.3vw,34px)] leading-[1.05] tracking-[-0.02em]">{title}</h3>
+        <p className="mt-1.5 text-[15px] leading-snug text-white/90 md:text-[16px]">{subtitle}</p>
+        <p className="mt-1 text-[12px] text-white/75">{disciplines.join(" / ")}</p>
+      </div>
+    </>
   );
 }

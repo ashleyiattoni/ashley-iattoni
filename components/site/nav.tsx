@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 import { ExternalLink } from "@/components/ui/external-link";
 import { Container } from "./container";
 
-const linkClass = "transition-colors duration-300 hover:text-muted";
+const linkClass = "transition-colors duration-300 hover:text-accent-ink";
 
 export function Nav() {
   return (
@@ -11,12 +11,12 @@ export function Nav() {
       <Container className="flex h-16 items-center justify-between text-[15px] md:h-20">
         <Link
           href="/"
-          className={`font-serif text-[22px] leading-none tracking-[-0.015em] [font-variation-settings:'SOFT'_50,'opsz'_72] md:text-[26px] ${linkClass}`}
+          className={`font-serif text-[19px] leading-none sm:text-[22px] tracking-[-0.01em] md:text-[26px] ${linkClass}`}
         >
           {site.name}
         </Link>
         <nav aria-label="Primary">
-          <ul className="flex items-center gap-6 md:gap-10">
+          <ul className="flex items-center gap-4 sm:gap-6 md:gap-10">
             <li>
               <Link href="/#work" className={linkClass}>
                 Work

@@ -6,7 +6,8 @@ import { Lead, Prose, Section, Subhead } from "@/components/case/section";
 import { Statement } from "@/components/case/statement";
 import { Caption, Figure } from "@/components/case/figure";
 import { LoopVideo } from "@/components/case/loop-video";
-import { DataTable, ItemGrid, NextProject, Swatches } from "@/components/case/blocks";
+import { DataTable, NextProject, Swatches } from "@/components/case/blocks";
+import { ItemGrid } from "@/components/case/legacy";
 import { getProject } from "@/content/projects";
 
 export const metadata: Metadata = pageMetadata("Bambeau", "Case study: a concept for a smart bamboo steamer with a non-stick base and built-in sensors, and an Art Nouveau brand identity to match.");
@@ -24,13 +25,11 @@ const toc = [
   { id: "poster", title: "Final poster" },
   { id: "pitch", title: "Pitch" },
 ];
-const n = (id: string) => String(toc.findIndex((t) => t.id === id) + 1).padStart(2, "0");
 
 export default function BambeauCaseStudy() {
   return (
     <>
       <CaseHero
-        index="04"
         title="Bambeau"
         subtitle="Tradition reimagined."
         intro={
@@ -60,7 +59,7 @@ export default function BambeauCaseStudy() {
       />
 
       <CaseLayout toc={toc}>
-        <Section id="overview" index={n("overview")} title="Overview">
+        <Section id="overview" title="Overview">
           <div className="space-y-10">
             <Statement label="Problem">
               Steaming bao at home is a hassle. It sticks to the paper, or it comes out dry and overcooked, so after a long
@@ -77,7 +76,7 @@ export default function BambeauCaseStudy() {
           </div>
         </Section>
 
-        <Section id="role" index={n("role")} title="My role">
+        <Section id="role" title="My role">
           <Prose>
             <p>
               There were four of us, and we called ourselves <em>Patchwork Minds</em> because of the mix of cultural
@@ -90,7 +89,7 @@ export default function BambeauCaseStudy() {
           </Prose>
         </Section>
 
-        <Section id="ideation" index={n("ideation")} title="Ideation">
+        <Section id="ideation" title="Ideation">
           <div className="space-y-14">
             <Lead>We started with eight ways to improve the bamboo steamer, then plotted them by importance and difficulty.</Lead>
             <ItemGrid
@@ -129,7 +128,7 @@ export default function BambeauCaseStudy() {
           </div>
         </Section>
 
-        <Section id="concept" index={n("concept")} title="Concept">
+        <Section id="concept" title="Concept">
           <div className="space-y-14">
             <Prose>
               <p>
@@ -176,7 +175,7 @@ export default function BambeauCaseStudy() {
           </div>
         </Section>
 
-        <Section id="storyboard" index={n("storyboard")} title="Storyboard">
+        <Section id="storyboard" title="Storyboard">
           <div className="space-y-10">
             <Prose>
               <p>
@@ -197,7 +196,7 @@ export default function BambeauCaseStudy() {
           </div>
         </Section>
 
-        <Section id="brand" index={n("brand")} title="Brand identity">
+        <Section id="brand" title="Brand identity">
           <div className="space-y-14">
             <Figure
               src={`${IMG}/moodboard.jpg`}
@@ -241,7 +240,7 @@ export default function BambeauCaseStudy() {
           </div>
         </Section>
 
-        <Section id="poster" index={n("poster")} title="Final poster">
+        <Section id="poster" title="Final poster">
           <div className="space-y-14">
             <div className="grid items-start gap-10 md:grid-cols-9 md:gap-8">
               <Figure
@@ -280,7 +279,7 @@ export default function BambeauCaseStudy() {
           </div>
         </Section>
 
-        <Section id="pitch" index={n("pitch")} title="Pitch">
+        <Section id="pitch" title="Pitch">
           <div className="space-y-12">
             <Prose>
               <p>

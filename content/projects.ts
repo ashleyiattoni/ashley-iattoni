@@ -7,7 +7,6 @@ export type Media = {
 
 export type Project = {
   slug: string;
-  index: string;
   title: string;
   subtitle: string;
   disciplines: string[];
@@ -21,7 +20,6 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "chessblitz",
-    index: "01",
     title: "ChessBlitz",
     subtitle: "Making chess feel like play.",
     disciplines: ["Product design", "Design leadership", "Design systems"],
@@ -36,7 +34,6 @@ export const projects: Project[] = [
   },
   {
     slug: "bears-wellness",
-    index: "02",
     title: "Bears Wellness Assistant",
     subtitle: "Making support more accessible.",
     disciplines: ["UX research", "Conversational UX", "Prototyping"],
@@ -51,7 +48,6 @@ export const projects: Project[] = [
   },
   {
     slug: "syncstone",
-    index: "03",
     title: "SyncStone",
     subtitle: "Mindfulness beyond the screen.",
     disciplines: ["Physical product", "Interaction design", "Mobile"],
@@ -66,7 +62,6 @@ export const projects: Project[] = [
   },
   {
     slug: "bambeau",
-    index: "04",
     title: "Bambeau",
     subtitle: "Tradition reimagined.",
     disciplines: ["Industrial design", "Brand identity", "Visual research"],
@@ -81,7 +76,6 @@ export const projects: Project[] = [
   },
   {
     slug: "open-project",
-    index: "05",
     title: "Open Project Branding (2026)",
     subtitle: "The look and feel of a Berkeley student tech club.",
     disciplines: ["Brand identity", "Creative direction", "Design leadership"],

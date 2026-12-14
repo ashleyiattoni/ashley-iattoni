@@ -42,3 +42,10 @@ next-env.d.ts
 
 # original project files — private, never deployed
 /reference/
+
+# Altera font download (raw files + EULA); only subset woff2 in app/fonts ships
+/PP Altera*
+/PP_Altera*.zip
+
+# Loose files dropped in the project root (e.g. résumé exports); the site copy lives in public/
+/*.pdf
